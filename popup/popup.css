@@ -1,0 +1,340 @@
+/* MindState Popup Styles */
+/* Dark theme, minimal, <380px height target */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0F172A;
+  --bg2:       #1E293B;
+  --bg3:       #334155;
+  --text:      #F8FAFC;
+  --text2:     #94A3B8;
+  --text3:     #64748B;
+  --orange:    #E48312;
+  --green:     #16A34A;
+  --blue:      #2563EB;
+  --amber:     #D97706;
+  --red:       #DC2626;
+  --border:    rgba(255,255,255,0.08);
+  --radius:    8px;
+}
+
+body {
+  width: 300px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+/* ── Header ─────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.logo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  transition: background 0.6s ease;
+}
+
+.logo-text {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+  display: flex;
+}
+
+.icon-btn:hover {
+  color: var(--text);
+  background: var(--bg2);
+}
+
+/* ── Not available / Cold start ─────────────────── */
+.unavailable, .cold-start {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text2);
+}
+
+.cold-icon { font-size: 28px; margin-bottom: 8px; }
+.cold-start p { font-size: 13px; font-weight: 500; margin-bottom: 4px; color: var(--text); }
+.cold-start span { font-size: 11px; color: var(--text3); }
+
+/* ── Main content ───────────────────────────────── */
+main { padding: 0 14px; }
+
+/* ── Meter ──────────────────────────────────────── */
+.meter-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0 4px;
+}
+
+.meter-svg { overflow: visible; }
+
+.arc-fg {
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              stroke 0.6s ease;
+}
+
+#cls-number {
+  transition: fill 0.6s ease;
+}
+
+.state-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text2);
+  margin-top: 2px;
+  transition: color 0.6s ease;
+  letter-spacing: 0.3px;
+}
+
+/* ── Domain row ─────────────────────────────────── */
+.domain-row {
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.domain-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.domain-icon { font-size: 13px; }
+
+.domain-name {
+  font-size: 12px;
+  color: var(--text2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.drain-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.drain-label {
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 30px;
+}
+
+.drain-bar-wrap {
+  flex: 1;
+  height: 5px;
+  background: var(--bg2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.drain-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 3px;
+  background: var(--green);
+  transition: width 0.6s ease, background 0.4s ease;
+}
+
+.drain-value {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text2);
+  min-width: 28px;
+  text-align: right;
+}
+
+/* ── Divider ────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 2px 0;
+}
+
+/* ── Stats grid ─────────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 8px 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stat-val {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.stat-lbl {
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* ── Calibration ────────────────────────────────── */
+.calibration {
+  padding: 8px 0 10px;
+}
+
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.cal-title {
+  font-size: 11px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.cal-label {
+  font-size: 11px;
+  color: var(--orange);
+  font-weight: 500;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  background: var(--bg3);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--orange);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* ── NASA-TLX row ───────────────────────────────── */
+.tlx-row {
+  padding: 8px 0 6px;
+  border-top: 1px solid var(--border);
+}
+
+.tlx-prompt {
+  font-size: 11px;
+  color: var(--text2);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.tlx-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.tlx-buttons button {
+  flex: 1;
+  padding: 5px 0;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text2);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tlx-buttons button:hover {
+  background: var(--bg3);
+  color: var(--text);
+}
+
+.tlx-buttons button.selected {
+  background: var(--orange);
+  color: white;
+  border-color: var(--orange);
+}
+
+/* ── Footer ─────────────────────────────────────── */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 14px 10px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+
+#last-update {
+  font-size: 10px;
+  color: var(--text3);
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  color: var(--text3);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 3px;
+  transition: color 0.15s;
+}
+
+.text-btn:hover { color: var(--text2); }
+
+/* ── State colour helpers ───────────────────────── */
+.state-calm       { color: #16A34A; }
+.state-focused    { color: #2563EB; }
+.state-scattered  { color: #D97706; }
+.state-overloaded { color: #DC2626; }

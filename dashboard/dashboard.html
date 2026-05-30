@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindState Dashboard</title>
+  <script src="../lib/chart.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:       #F8FAFC;
+      --bg2:      #F1F5F9;
+      --navy:     #1E293B;
+      --navy2:    #334155;
+      --text:     #1E293B;
+      --text2:    #64748B;
+      --text3:    #94A3B8;
+      --orange:   #E48312;
+      --green:    #16A34A;
+      --blue:     #2563EB;
+      --amber:    #D97706;
+      --red:      #DC2626;
+      --border:   #E2E8F0;
+      --card-bg:  #FFFFFF;
+      --radius:   12px;
+      --shadow:   0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--navy);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      position: sticky; top: 0; z-index: 100;
+    }
+
+    .header-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 17px; font-weight: 600; color: white;
+      letter-spacing: -0.3px;
+    }
+
+    .header-logo-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .header-actions { display: flex; gap: 10px; }
+
+    .hdr-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.75);
+      padding: 6px 14px; border-radius: 6px;
+      font-size: 13px; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .hdr-btn:hover { background: rgba(255,255,255,0.14); color: white; }
+
+    /* ── Layout ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+
+    /* ── Section ── */
+    .section { margin-bottom: 36px; }
+
+    .section-label {
+      font-size: 10px; font-weight: 600;
+      color: var(--orange); text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 18px; font-weight: 600;
+      color: var(--navy); margin-bottom: 16px;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── Stat cards row ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .stat-card-val {
+      font-size: 26px; font-weight: 700;
+      color: #CADCFc; margin-bottom: 4px;
+    }
+
+    .stat-card-lbl {
+      font-size: 11px; color: rgba(202,220,252,0.55);
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    /* ── Timeline chart ── */
+    .chart-wrap { height: 280px; position: relative; }
+
+    /* ── Leaderboard ── */
+    .leaderboard-table { width: 100%; border-collapse: collapse; }
+
+    .leaderboard-table th {
+      text-align: left;
+      font-size: 11px; font-weight: 600;
+      color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px;
+      padding: 0 12px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .leaderboard-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--bg2);
+      font-size: 13px; color: var(--text);
+    }
+
+    .leaderboard-table tr:last-child td { border-bottom: none; }
+    .leaderboard-table tbody tr:hover td { background: var(--bg2); }
+
+    .rank-num {
+      font-size: 12px; font-weight: 700;
+      color: var(--text3); text-align: center;
+    }
+
+    .drain-cell { display: flex; align-items: center; gap: 8px; }
+
+    .drain-fill-wrap {
+      width: 80px; height: 5px;
+      background: var(--bg2); border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .drain-fill { height: 100%; border-radius: 3px; }
+
+    .trend { font-size: 14px; }
+    .trend-up   { color: var(--red); }
+    .trend-same { color: var(--text3); }
+    .trend-down { color: var(--green); }
+
+    /* ── Focus patterns chart ── */
+    .focus-chart-wrap { height: 200px; }
+
+    /* ── Emotional insights ── */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .insight-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .insight-card-k {
+      color: var(--text3);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .insight-card-v {
+      color: var(--navy);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .insight-card-h {
+      color: var(--text2);
+      font-size: 12px;
+    }
+
+    .emotion-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .emotion-chart-wrap { height: 220px; }
+
+    /* ── Recovery patterns ── */
+    .recovery-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .recovery-chart-wrap { height: 200px; }
+
+    .context-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .context-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--bg2);
+      font-size: 13px;
+    }
+
+    .context-list li:last-child { border-bottom: none; }
+
+    .context-list .ctx-name { font-weight: 600; color: var(--navy); }
+    .context-list .ctx-val { color: var(--text2); font-size: 12px; }
+
+    .context-fast .ctx-val { color: var(--green); font-weight: 600; }
+    .context-slow .ctx-val { color: var(--red); font-weight: 600; }
+
+    /* ── Empty state ── */
+    .empty {
+      text-align: center; padding: 60px 20px;
+      color: var(--text2);
+    }
+    .empty-icon { font-size: 36px; margin-bottom: 12px; }
+    .empty h3 { font-size: 16px; margin-bottom: 6px; color: var(--navy); }
+    .empty p { font-size: 13px; }
+
+    /* ── Loading ── */
+    .loading {
+      text-align: center; padding: 80px 20px;
+      color: var(--text3); font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .stat-grid,
+      .insight-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .emotion-layout,
+      .recovery-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-logo">
+    <div class="header-logo-dot"></div>
+    MindState Dashboard
+  </div>
+  <div class="header-actions">
+    <button class="hdr-btn" id="export-btn">⬇ Export JSON</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Loading -->
+  <div class="loading" id="loading">Loading your session data...</div>
+
+  <!-- Main content (hidden until data loads) -->
+  <div id="dashboard-content" style="display:none">
+
+    <!-- Section 1: At a glance -->
+    <div class="section">
+      <div class="section-label">Today at a glance</div>
+      <div class="stat-grid" id="stat-grid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+
+    <!-- Section 2: Cognitive timeline -->
+    <div class="section">
+      <div class="section-label">Cognitive timeline</div>
+      <div class="section-title">Your CLS across the session</div>
+      <div class="card">
+        <div class="chart-wrap">
+          <canvas id="timeline-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Attention drain leaderboard -->
+    <div class="section">
+      <div class="section-label">Attention drain leaderboard</div>
+      <div class="section-title">Sites ranked by cognitive cost</div>
+      <div class="card">
+        <div id="leaderboard-container">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Focus patterns -->
+    <div class="section">
+      <div class="section-label">Focus patterns</div>
+      <div class="section-title">Your average CLS by hour of day</div>
+      <div class="card">
+        <div class="focus-chart-wrap">
+          <canvas id="focus-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Recovery patterns -->
+    <div class="section">
+      <div class="section-label">Recovery patterns</div>
+      <div class="section-title">How long it takes to bounce back after high load</div>
+      <div class="insight-grid" id="recovery-insight-grid"></div>
+      <div class="recovery-layout">
+        <div class="card">
+          <div class="section-title" style="font-size:15px; margin-bottom:10px;">Recovery time distribution</div>
+          <div class="recovery-chart-wrap">
+            <canvas id="recovery-dist-chart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title" style="font-size:15px; margin-bottom:10px;">Recovery by context</div>
+          <div id="recovery-context-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 6: Emotional calibration -->
+    <div class="section">
+      <div class="section-label">Emotional calibration</div>
+      <div class="section-title">How your felt load maps to CLS</div>
+      <div class="insight-grid" id="emotion-insight-grid"></div>
+      <div class="emotion-layout">
+        <div class="card">
+          <div class="section-title" style="font-size:15px; margin-bottom:10px;">CLS by self-rating (1-7)</div>
+          <div class="emotion-chart-wrap">
+            <canvas id="emotion-rating-chart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title" style="font-size:15px; margin-bottom:10px;">Most emotionally costly sites</div>
+          <div id="emotion-leaderboard-container"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end dashboard-content -->
+
+</div><!-- end container -->
+
+<script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindState</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <span class="logo-dot" id="state-dot"></span>
+      <span class="logo-text">MindState</span>
+    </div>
+    <button class="icon-btn" id="open-dashboard" title="Open Dashboard">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Not available state -->
+  <div class="unavailable" id="unavailable" style="display:none">
+    <p>Not available on this page</p>
+  </div>
+
+  <!-- Cold start / no data -->
+  <div class="cold-start" id="cold-start" style="display:none">
+    <div class="cold-icon">🧠</div>
+    <p>Start browsing to collect data</p>
+    <span>MindState needs a few minutes to calibrate</span>
+  </div>
+
+  <!-- Main content -->
+  <main id="main-content">
+
+    <!-- CLS Meter -->
+    <div class="meter-wrap">
+      <svg class="meter-svg" viewBox="0 0 120 70" width="180" height="105">
+        <!-- Background arc -->
+        <path class="arc-bg"
+          d="M 10 65 A 50 50 0 0 1 110 65"
+          fill="none" stroke="#1E293B" stroke-width="10"
+          stroke-linecap="round"/>
+        <!-- Foreground arc -->
+        <path class="arc-fg" id="cls-arc"
+          d="M 10 65 A 50 50 0 0 1 110 65"
+          fill="none" stroke="#2563EB" stroke-width="10"
+          stroke-linecap="round"
+          stroke-dasharray="157"
+          stroke-dashoffset="157"/>
+        <!-- CLS number -->
+        <text id="cls-number" x="60" y="58" text-anchor="middle"
+          font-size="24" font-weight="700" fill="#F8FAFC">--</text>
+      </svg>
+      <div class="state-label" id="state-label">Calibrating...</div>
+    </div>
+
+    <!-- Domain drain -->
+    <div class="domain-row">
+      <div class="domain-info">
+        <span class="domain-icon">🌐</span>
+        <span class="domain-name" id="domain-name">—</span>
+      </div>
+      <div class="drain-badge" id="drain-badge">
+        <span class="drain-label">Drain</span>
+        <div class="drain-bar-wrap">
+          <div class="drain-bar" id="drain-bar"></div>
+        </div>
+        <span class="drain-value" id="drain-value">—</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Session stats -->
+    <div class="stats-grid">
+      <div class="stat">
+        <span class="stat-val" id="session-time">—</span>
+        <span class="stat-lbl">Session</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val" id="focused-time">—</span>
+        <span class="stat-lbl">Focused</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val" id="focused-pct">—</span>
+        <span class="stat-lbl">Focus %</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Calibration slider -->
+    <div class="calibration">
+      <div class="cal-header">
+        <span class="cal-title">Manual adjust</span>
+        <span class="cal-label" id="cal-label">Default</span>
+      </div>
+      <input type="range" id="cal-slider" min="-20" max="20" value="0" step="1">
+    </div>
+
+    <!-- NASA-TLX mini check-in -->
+    <div class="tlx-row" id="tlx-row" style="display:none">
+      <span class="tlx-prompt">How loaded do you feel?</span>
+      <div class="tlx-buttons" id="tlx-buttons">
+        <button data-rating="1">1</button>
+        <button data-rating="2">2</button>
+        <button data-rating="3">3</button>
+        <button data-rating="4">4</button>
+        <button data-rating="5">5</button>
+        <button data-rating="6">6</button>
+        <button data-rating="7">7</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <span id="last-update">Updating...</span>
+    <button class="text-btn" id="snooze-btn">Snooze 20m</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
