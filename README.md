@@ -4,7 +4,6 @@
 
 Built for **quantified-self / research-style self-awareness**: live Cognitive Load Score (CLS), per-site attention drain, emotional check-ins, recovery patterns, and optional adaptive nudges when load stays high.
 
-> *"Your browser knows your mental state — MindState makes it visible."*
 
 ## Features
 
@@ -69,10 +68,3 @@ mindstate/
 
 Use **Export JSON** on the dashboard to download local session history, domain stats, and check-ins for your own analysis.
 
-## License
-
-MIT — see [LICENSE](LICENSE).
-
-## Author
-
-Harsh — portfolio / research project. Feedback and issues welcome via GitHub.
